@@ -6,9 +6,9 @@ Team name: Vet Clinic
 
 | Name | GitHub username |
 |------|-----------------|
-| [Ksara Metkaj i Ksara-code] | Ksara-code |
-| [Espavela Mirce] | Espavelmirce |
-| [Klotilda Nikolli] | nikolliklotilda111 |
+| Ksara Metkaj | Ksara-code |
+| Espavela Mirce | Espavelmirce |
+| Klotilda Nikolli | nikolliklotilda111 |
 
 Repository: https://github.com/Ksara-code/vet-clinic-java
 
@@ -55,6 +55,6 @@ Visits will use real LocalDate dates instead of month numbers, clinic data will 
 
 | Member | The part they build first |
 |--------|---------------------------|
-| [Espavela Mirce] (Espavelmirce) | Pet and its three subclasses (Dog, Cat, Rabbit), Visit and VisitType |
-| [Ksara Metkaj i Ksara-code] (Ksara-code) | Clinic and Owner |
-| [Klotilda Nikolli] ('nikolliklotilda111') | ClinicConsole menu and ConsoleApp sample data |
+| Espavela Mirce (Espavelmirce) | Pet and its three subclasses (Dog, Cat, Rabbit), Visit and VisitType |
+| Ksara Metkaj (Ksara-code) | Clinic and Owner |
+| Klotilda Nikolli ('nikolliklotilda111') | ClinicConsole menu and ConsoleApp sample data |
