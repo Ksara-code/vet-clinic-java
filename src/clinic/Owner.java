@@ -1,7 +1,10 @@
 package clinic;
 
+
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Owner {
 
@@ -11,10 +14,13 @@ public class Owner {
     private final List<Pet> pets = new ArrayList<>();
 
     public Owner(String name, String phone, String email) {
+
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Owner name cannot be empty.");
+            throw new IllegalArgumentException(
+                    "Owner name cannot be empty.");
         }
-        this.name = name;
+
+        this.name = name.trim();
         this.phone = phone;
         this.email = email;
     }
@@ -40,9 +46,17 @@ public class Owner {
     }
 
     public void addPet(Pet pet) {
+
         if (pet == null) {
-            throw new IllegalArgumentException("Pet cannot be null.");
+            throw new IllegalArgumentException(
+                    "Pet cannot be null.");
         }
+
+        if (pets.contains(pet)) {
+            throw new IllegalArgumentException(
+                    "Pet already registered.");
+        }
+
         pets.add(pet);
     }
 
@@ -50,18 +64,52 @@ public class Owner {
         return List.copyOf(pets);
     }
 
+    public int getNumberOfPets() {
+        return pets.size();
+    }
+
     public double getTotalBill() {
-        double total = 0;
+
+        double total = 0.0;
+
         for (Pet pet : pets) {
-            for (Visit visit : pet.getVisits()) {
-                total += visit.getPrice();
-            }
+            total += pet.totalCost();
         }
+
         return total;
     }
 
     @Override
+    public boolean equals(Object other) {
+
+        if (this == other) {
+            return true;
+        }
+
+        if (!(other instanceof Owner)) {
+            return false;
+        }
+
+        Owner that = (Owner) other;
+
+        return name.equalsIgnoreCase(that.name)
+                && Objects.equals(email, that.email);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                name.toLowerCase(),
+                email);
+    }
+
+    @Override
     public String toString() {
-        return name + " (" + phone + ", " + email + ") - " + pets.size() + " pet(s)";
+
+        return "Owner[name="
+                + name
+                + ", pets="
+                + pets.size()
+                + "]";
     }
 }
