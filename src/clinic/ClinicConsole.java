@@ -2,12 +2,12 @@ package clinic;
 
 import java.util.Scanner;
 
-public class clinicConsole {
+public class ClinicConsole {
 
     private final Clinic clinic;
     private final Scanner scanner;
 
-    public clinicConsole(Clinic clinic) {
+    public ClinicConsole(Clinic clinic) {
         this.clinic = clinic;
         this.scanner = new Scanner(System.in);
     }
@@ -101,7 +101,17 @@ public class clinicConsole {
             switch (type) {
                 case "1":
                     System.out.print("Enter weight (kg): ");
-                    double weight = Double.parseDouble(scanner.nextLine());
+                    double weight;
+                    try {
+                        weight = Double.parseDouble(scanner.nextLine());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Enter a positive number for the dog's weight.");
+                        return;
+                    }
+                    if (!Double.isFinite(weight) || weight <= 0) {
+                        System.out.println("Enter a positive number for the dog's weight.");
+                        return;
+                    }
                     pet = new Dog(petId, name, weight);
                     break;
 

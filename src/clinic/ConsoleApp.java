@@ -26,7 +26,7 @@ public class ConsoleApp {
         clinic.recordVisit(dog, VisitType.CHECK_UP);
         clinic.recordVisit(cat, VisitType.VACCINATION);
 
-        clinicConsole console = new clinicConsole(clinic);
+        ClinicConsole console = new ClinicConsole(clinic);
 
         console.run();
     }
