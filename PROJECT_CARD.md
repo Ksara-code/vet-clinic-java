@@ -66,10 +66,31 @@ Visits will use real LocalDate dates instead of month numbers, clinic data will 
 classDiagram
     direction TB
 
+    class ConsoleApp {
+        +main(String[] args)$ void
+        -seedData()$ Clinic
+    }
+
+    class ClinicConsole {
+        -Clinic clinic
+        -Scanner input
+        +ClinicConsole(Clinic clinic)
+        +run() void
+        -registerOwner() void
+        -registerPet() void
+        -recordVisit() void
+        -listOverduePets() void
+        -showOwnerReport() void
+    }
+
     class Clinic {
         -List~Owner~ owners
         -int currentMonth
-        +registerOwner(Owner owner)
+        +Clinic(int currentMonth)
+        +getCurrentMonth() int
+        +setCurrentMonth(int month) void
+        +getOwners() List~Owner~
+        +registerOwner(Owner owner) void
         +findOwner(String ownerId) Owner
         +getPetsDueForCheckUp() List~Pet~
     }
@@ -79,7 +100,12 @@ classDiagram
         -String fullName
         -String phone
         -List~Pet~ pets
-        +registerPet(Pet pet)
+        +Owner(String ownerId, String fullName, String phone)
+        +getOwnerId() String
+        +getFullName() String
+        +getPhone() String
+        +getPets() List~Pet~
+        +registerPet(Pet pet) void
         +findPet(String petId) Pet
         +totalBill() double
     }
@@ -89,6 +115,11 @@ classDiagram
         -String petId
         -String name
         -List~Visit~ visits
+        +Pet(String petId, String name)
+        +getPetId() String
+        +getName() String
+        +setName(String name) void
+        +getVisits() List~Visit~
         +recordVisit(VisitType type, int month) Visit
         +totalCost() double
         +isDueForCheckUp(int currentMonth) boolean
@@ -99,8 +130,9 @@ classDiagram
 
     class Dog {
         -double weight
+        +Dog(String petId, String name, double weight)
         +getWeight() double
-        +setWeight(double weight)
+        +setWeight(double weight) void
         +getSpecies() String
         +getCheckUpInterval() int
         +priceFor(VisitType type) double
@@ -108,8 +140,9 @@ classDiagram
 
     class Cat {
         -boolean indoor
+        +Cat(String petId, String name, boolean indoor)
         +isIndoor() boolean
-        +setIndoor(boolean indoor)
+        +setIndoor(boolean indoor) void
         +getSpecies() String
         +getCheckUpInterval() int
         +priceFor(VisitType type) double
@@ -117,8 +150,9 @@ classDiagram
 
     class Rabbit {
         -boolean needsDentalCheck
+        +Rabbit(String petId, String name, boolean needsDentalCheck)
         +needsDentalCheck() boolean
-        +setNeedsDentalCheck(boolean needsDentalCheck)
+        +setNeedsDentalCheck(boolean needsDentalCheck) void
         +getSpecies() String
         +getCheckUpInterval() int
         +priceFor(VisitType type) double
@@ -128,6 +162,7 @@ classDiagram
         -VisitType type
         -int month
         -double price
+        +Visit(VisitType type, int month, double price)
         +getType() VisitType
         +getMonth() int
         +getPrice() double
@@ -144,10 +179,14 @@ classDiagram
         +getBasePrice() double
     }
 
-    Clinic "1" *-- "0..*" Owner : owns
-    Owner "1" *-- "0..*" Pet : owns
-    Pet "1" *-- "0..*" Visit : records
+    ConsoleApp ..> Clinic : creates and seeds
+    ConsoleApp ..> ClinicConsole : starts
+    ClinicConsole --> Clinic : coordinates with
+    Clinic "1" *-- "0..*" Owner : holds list of
+    Owner "1" *-- "0..*" Pet : holds list of
+    Pet "1" *-- "0..*" Visit : holds list of
     Visit --> VisitType : has
     Pet <|-- Dog : extends
     Pet <|-- Cat : extends
     Pet <|-- Rabbit : extends
+
