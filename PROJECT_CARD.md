@@ -58,3 +58,96 @@ Visits will use real LocalDate dates instead of month numbers, clinic data will 
 | Espavela Mirce (Espavelmirce) | Pet and its three subclasses (Dog, Cat, Rabbit), Visit and VisitType |
 | Ksara Metkaj (Ksara-code) | Clinic and Owner |
 | Klotilda Nikolli ('nikolliklotilda111') | ClinicConsole menu and ConsoleApp sample data |
+
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Clinic {
+        -List~Owner~ owners
+        -int currentMonth
+        +registerOwner(Owner owner)
+        +findOwner(String ownerId) Owner
+        +getPetsDueForCheckUp() List~Pet~
+    }
+
+    class Owner {
+        -String ownerId
+        -String fullName
+        -String phone
+        -List~Pet~ pets
+        +registerPet(Pet pet)
+        +findPet(String petId) Pet
+        +totalBill() double
+    }
+
+    class Pet {
+        <<abstract>>
+        -String petId
+        -String name
+        -List~Visit~ visits
+        +recordVisit(VisitType type, int month) Visit
+        +totalCost() double
+        +isDueForCheckUp(int currentMonth) boolean
+        +getSpecies()* String
+        +getCheckUpInterval()* int
+        +priceFor(VisitType type)* double
+    }
+
+    class Dog {
+        -double weight
+        +getWeight() double
+        +setWeight(double weight)
+        +getSpecies() String
+        +getCheckUpInterval() int
+        +priceFor(VisitType type) double
+    }
+
+    class Cat {
+        -boolean indoor
+        +isIndoor() boolean
+        +setIndoor(boolean indoor)
+        +getSpecies() String
+        +getCheckUpInterval() int
+        +priceFor(VisitType type) double
+    }
+
+    class Rabbit {
+        -boolean needsDentalCheck
+        +needsDentalCheck() boolean
+        +setNeedsDentalCheck(boolean needsDentalCheck)
+        +getSpecies() String
+        +getCheckUpInterval() int
+        +priceFor(VisitType type) double
+    }
+
+    class Visit {
+        -VisitType type
+        -int month
+        -double price
+        +getType() VisitType
+        +getMonth() int
+        +getPrice() double
+    }
+
+    class VisitType {
+        <<enumeration>>
+        CHECK_UP
+        VACCINATION
+        TREATMENT
+        -String label
+        -double basePrice
+        +getLabel() String
+        +getBasePrice() double
+    }
+
+    Clinic "1" *-- "0..*" Owner : owns
+    Owner "1" *-- "0..*" Pet : owns
+    Pet "1" *-- "0..*" Visit : records
+    Visit --> VisitType : has
+    Pet <|-- Dog : extends
+    Pet <|-- Cat : extends
+    Pet <|-- Rabbit : extends
